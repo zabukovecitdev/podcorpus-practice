@@ -48,9 +48,8 @@ class AsrClient:
             if resp.status in self.RETRYABLE and attempts < self._max_retries:
                 attempts += 1
                 self._sleep(self._retry_delay(resp, attempts))
-                # The failed request may have left the cursor in a bad state;
-                # restart the listing from the beginning to be safe.
-                cursor = None
+                # Per ASR_API.md, failed requests have no side effects and cursors
+                # stay valid: retry the identical request (same cursor).
                 continue
 
             raise TranscriptionError(

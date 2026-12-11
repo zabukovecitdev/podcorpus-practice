@@ -51,3 +51,23 @@ def test_gives_up_after_max_retries(small_source):
 
     with pytest.raises(TranscriptionError):
         AsrClient(AlwaysDown(), max_retries=2, sleep=lambda s: None).transcribe("al_001")
+
+
+class _FailsOnceOnLaterPage:
+    """503 the first time a page other than the first is requested."""
+
+    def __init__(self, inner):
+        self.inner, self.failed = inner, False
+
+    def get(self, path, params=None):
+        if params and params.get("cursor") and not self.failed:
+            self.failed = True
+            return Response(503, headers={"Retry-After": "0"})
+        return self.inner.get(path, params)
+
+
+def test_retry_mid_listing_does_not_duplicate_segments(small_source):
+    service = _FailsOnceOnLaterPage(FakeASRService(small_source, transient_failures=False, page_size=3))
+    segments = AsrClient(service, sleep=lambda s: None).transcribe("al_001")
+    truth = _truth(small_source, "al_001")
+    assert [(s.start_ms, s.end_ms) for s in segments] == [(u["start_ms"], u["end_ms"]) for u in truth]
