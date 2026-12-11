@@ -38,7 +38,10 @@ def build(source_dir: Path, out_dir: Path, cfg: Config = Config(), service=None,
             continue
 
         ep = load_episode(source_dir, entry)
+        # SPEC §3: everything downstream works at the output rate. Keep the
+        # episode's sample_rate in step with its audio.
         ep.audio = resample(ep.audio, ep.sample_rate, cfg.target_sr)
+        ep.sample_rate = cfg.target_sr
 
         segments = client.transcribe(ep.episode_id)
         for clip in cut_clips(ep, ep.audio, ep.sample_rate, segments):
