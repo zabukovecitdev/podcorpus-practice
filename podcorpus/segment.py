@@ -29,8 +29,8 @@ def cut_clips(episode: Episode, audio: np.ndarray, sample_rate: int, segments: l
     clips = []
     for i, seg in enumerate(segments):
         start = ms_to_sample(seg.start_ms, sample_rate)
-        # ASR end timestamps include the final sample of the utterance.
-        end = ms_to_sample(seg.end_ms, sample_rate) + 1
+        # ASR intervals are half-open [start_ms, end_ms) (ASR_API.md, SPEC §4).
+        end = ms_to_sample(seg.end_ms, sample_rate)
         clips.append(
             Clip(
                 clip_id=f"{episode.episode_id}_{i:04d}",

@@ -23,4 +23,4 @@ def test_cut_clips_ids_and_boundaries():
     assert clips[1].audio[0] == 24_000  # starts at 1.5 s
     for c, s in zip(clips, segs):
         expected = (s.end_ms - s.start_ms) * 16
-        assert abs(len(c.audio) - expected) <= 1  # allow rounding
+        assert len(c.audio) == expected  # SPEC §4: exactly (end_ms - start_ms) * 16
