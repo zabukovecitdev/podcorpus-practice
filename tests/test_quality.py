@@ -19,6 +19,9 @@ def _clip(ms, amp=0.3, text="hello there"):
     [
         (_clip(3000), None),
         (_clip(50), "too_short"),
+        (_clip(600), "too_short"),  # SPEC §5: minimum is 1.0 s
+        (_clip(999), "too_short"),
+        (_clip(1000), None),
         (_clip(25_000), "too_long"),
         (_clip(3000, amp=1.5), "clipped"),
         (_clip(3000, amp=0.001), "too_quiet"),

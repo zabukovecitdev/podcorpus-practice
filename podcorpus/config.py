@@ -13,7 +13,7 @@ class Config:
     allowed_licenses: tuple[str, ...] = ("owned", "licensed")
 
     # Quality filters (SPEC §5)
-    min_clip_ms: int = 100          # 1 s
+    min_clip_ms: int = 1_000        # 1 s
     max_clip_ms: int = 20_000       # 20 s
     clip_level: float = 0.999
     max_clipped_fraction: float = 0.001
