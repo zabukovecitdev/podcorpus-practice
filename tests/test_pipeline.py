@@ -17,6 +17,6 @@ def test_build_end_to_end(small_source, tmp_path):
         assert len(rows) == len(offsets) - 1 == stats["clips"][split]
         assert offsets[-1] == len(audio)
         assert all(r["text"] for r in rows)
-        assert np.abs(audio).max() <= 1.0
+        assert audio.size == 0 or np.abs(audio).max() <= 1.0
         total += len(rows)
     assert total > 0

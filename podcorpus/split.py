@@ -7,4 +7,5 @@ from .utils import bucket_of
 
 
 def assign_split(clip: Clip, cfg: Config) -> str:
-    return "eval" if bucket_of(clip.clip_id) < cfg.eval_percent else "train"
+    # SPEC §6: assignment is per speaker, so no voice appears in both splits.
+    return "eval" if bucket_of(clip.speaker_id) < cfg.eval_percent else "train"
